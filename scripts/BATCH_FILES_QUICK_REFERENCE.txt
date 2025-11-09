@@ -1,0 +1,274 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║           EXPERIAN KIOSK - WINDOWS BATCH FILES QUICK REFERENCE          ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          🚀 QUICK START                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  FIRST TIME:                                                             │
+│  1. Double-click: setup_environment.bat                                 │
+│  2. Wait ~2-3 minutes                                                    │
+│  3. Edit .env with database password                                    │
+│  4. Done!                                                                │
+│                                                                          │
+│  EVERY DAY:                                                              │
+│  1. Double-click: run_app.bat                                           │
+│  2. Open browser: http://localhost:5000                                 │
+│  3. Login: admin / admin                                                │
+│  4. Use!                                                                 │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                       📁 BATCH FILES REFERENCE                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ File                      │ Purpose           │ When to Use            │
+│ ─────────────────────────┼───────────────────┼──────────────────────  │
+│ setup_environment.bat     │ Complete setup    │ First time only        │
+│ run_app.bat              │ Start app         │ Every day              │
+│ run_migration.bat        │ Database setup    │ When DB needs reset    │
+│ activate_env.bat         │ Activate venv     │ Manual development     │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      ⚙️ WHAT EACH FILE DOES                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ setup_environment.bat:                                                  │
+│   ✓ Checks Python installation                                          │
+│   ✓ Creates virtual environment                                         │
+│   ✓ Installs dependencies                                               │
+│   ✓ Creates .env configuration                                          │
+│   ✓ Runs database migration                                             │
+│   🎯 Result: Ready to run app                                           │
+│                                                                          │
+│ run_app.bat:                                                            │
+│   ✓ Activates virtual environment                                       │
+│   ✓ Tests database connection                                           │
+│   ✓ Starts application                                                  │
+│   🎯 Result: App running on http://localhost:5000                       │
+│                                                                          │
+│ run_migration.bat:                                                      │
+│   ✓ Runs database migration                                             │
+│   ✓ Adds explanation column                                             │
+│   ✓ Tests database                                                      │
+│   🎯 Result: Database ready with new features                           │
+│                                                                          │
+│ activate_env.bat:                                                       │
+│   ✓ Activates virtual environment                                       │
+│   ✓ Allows manual Python commands                                       │
+│   🎯 Result: Ready for development                                      │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     🛠️ PREREQUISITES CHECKLIST                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ Before running batch files, make sure:                                  │
+│                                                                          │
+│ ✅ Python 3.7+ installed                                                │
+│    → Download: https://www.python.org/                                  │
+│    → Check: "Add Python to PATH" during install                         │
+│    → Verify: python --version (in Command Prompt)                       │
+│                                                                          │
+│ ✅ PostgreSQL 10+ installed and running                                 │
+│    → Download: https://www.postgresql.org/download/windows/             │
+│    → Create database: experian_kiosk                                    │
+│    → Verify: psql --version (in Command Prompt)                         │
+│                                                                          │
+│ ✅ Project files in place                                               │
+│    → db.py (in backend/)                                                │
+│    → migrate_db.py (in backend/)                                        │
+│    → requirements.txt (in root)                                         │
+│    → Batch files (in root)                                              │
+│                                                                          │
+│ ⚠️  If something is missing, batch file will warn you                   │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     📋 STEP-BY-STEP INSTRUCTIONS                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ STEP 1: Initial Setup (Do Once)                                        │
+│ ─────────────────────────────────────────────────────────────           │
+│   1. Right-click: setup_environment.bat
+│   2. Select: "Run as Administrator"
+│   3. Watch console window for progress
+│   4. When done, press any key
+│   5. Edit .env with your database password
+│
+│
+│ STEP 2: Run Application (Do Daily)                                     │
+│ ─────────────────────────────────────────────────────────────           │
+│   1. Double-click: run_app.bat
+│   2. Wait for "APPLICATION RUNNING" message
+│   3. Open browser: http://localhost:5000
+│   4. Login: admin / admin
+│   5. Use the kiosk!
+│   6. To stop: Press Ctrl+C, type Y, press Enter
+│
+│
+│ STEP 3: Reset Database (If Needed)                                     │
+│ ─────────────────────────────────────────────────────────────           │
+│   1. Stop the app: Press Ctrl+C
+│   2. Double-click: run_migration.bat
+│   3. Wait for "DATABASE SETUP COMPLETE!"
+│   4. Double-click: run_app.bat
+│   5. Continue using
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    🆘 TROUBLESHOOTING - QUICK FIXES                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ ERROR: "Python is not installed or not in PATH!"                        │
+│ FIX:   1. Install Python from python.org                               │
+│        2. IMPORTANT: Check "Add Python to PATH" during install         │
+│        3. Restart computer                                              │
+│        4. Try again                                                     │
+│                                                                          │
+│ ERROR: "PostgreSQL is not installed!"                                   │
+│ FIX:   1. Install PostgreSQL from postgresql.org                       │
+│        2. Add PostgreSQL bin folder to PATH                            │
+│        3. Restart computer                                              │
+│        4. Make sure PostgreSQL service is running                      │
+│                                                                          │
+│ ERROR: "Virtual environment activation failed"                          │
+│ FIX:   1. Delete venv folder                                           │
+│        2. Run setup_environment.bat again                              │
+│                                                                          │
+│ ERROR: "Connection to database failed"                                  │
+│ FIX:   1. Check PostgreSQL is running (Windows Services)              │
+│        2. Check .env has correct database password                     │
+│        3. Check database exists (create: experian_kiosk)              │
+│        4. Try again                                                     │
+│                                                                          │
+│ ERROR: "Access denied" when running batch file                          │
+│ FIX:   1. Right-click batch file                                       │
+│        2. Select "Run as Administrator"                                │
+│        3. Click "Yes" when prompted                                    │
+│                                                                          │
+│ For more help: See BATCH_FILES_GUIDE.md                                │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                       🔒 .ENV FILE GUIDE                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ After setup_environment.bat, edit .env file with Notepad:              │
+│                                                                          │
+│ Required Changes:                                                        │
+│ ─────────────────                                                        │
+│   DB_PASSWORD=your_actual_postgresql_password                          │
+│   OLLAMA_MODEL=your_model_name                                         │
+│                                                                          │
+│ For Production:                                                          │
+│ ─────────────                                                            │
+│   SECRET_KEY=change_to_random_string                                   │
+│   DEBUG=False                                                            │
+│   APP_ENV=production                                                    │
+│                                                                          │
+│ ⚠️  IMPORTANT: Don't commit .env to GitHub! It has passwords.           │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                       💬 FREQUENTLY ASKED                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ Q: Do I run setup_environment.bat every time?                           │
+│ A: No! Only the first time. After that, just use run_app.bat           │
+│                                                                          │
+│ Q: Can I delete the batch files after setup?                           │
+│ A: No, keep them! You need them to run the app daily.                  │
+│                                                                          │
+│ Q: What if I get an error in the batch file?                           │
+│ A: 1. Read the error message carefully                                  │
+│    2. Check TROUBLESHOOTING section                                    │
+│    3. Run as Administrator if needed                                   │
+│    4. Check prerequisites installed                                    │
+│                                                                          │
+│ Q: How do I know setup is done?                                        │
+│ A: You'll see "SETUP COMPLETE!" at the end of the console             │
+│    Or "APPLICATION RUNNING" for run_app.bat                           │
+│                                                                          │
+│ Q: Can I run batch files from any folder?                              │
+│ A: No, they must be in the project root folder.                       │
+│                                                                          │
+│ Q: How do I stop the application?                                      │
+│ A: Press Ctrl+C in the command window                                  │
+│    Type Y and press Enter when asked                                   │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                       📁 FILE PLACEMENT                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ experian-kiosk/                                                         │
+│ ├── setup_environment.bat        ← In root!                            │
+│ ├── run_app.bat                  ← In root!                            │
+│ ├── run_migration.bat            ← In root!                            │
+│ ├── activate_env.bat             ← In root!                            │
+│ ├── requirements.txt             ← In root!                            │
+│ ├── .env                         ← Created after setup                 │
+│ │                                                                        │
+│ ├── backend/                                                            │
+│ │   ├── db.py                    ← Must exist                          │
+│ │   ├── migrate_db.py            ← Must exist                          │
+│ │   └── app.py                   ← Must exist                          │
+│ │                                                                        │
+│ └── frontend/                                                           │
+│     ├── index.html                                                      │
+│     └── dashboard.html                                                  │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    ✅ SUCCESS CHECKLIST                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ After setup completes, verify:                                          │
+│                                                                          │
+│ ✓ setup_environment.bat showed "SETUP COMPLETE!"                       │
+│ ✓ .env file exists and is edited                                       │
+│ ✓ run_app.bat shows "APPLICATION RUNNING"                              │
+│ ✓ Browser opens http://localhost:5000                                  │
+│ ✓ Login works with admin / admin                                       │
+│ ✓ Can see Challenge Hub dashboard                                      │
+│ ✓ Database connection status shows OK                                  │
+│                                                                          │
+│ If all checks pass: ✅ READY TO USE!                                   │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+                            🎉 YOU'RE READY!
+
+                        1. Run setup_environment.bat
+                        2. Edit .env file
+                        3. Run run_app.bat
+                        4. Open: http://localhost:5000
+                        5. Start using!
+
+                          For help: See BATCH_FILES_GUIDE.md
+                      For db info: See DB_UPDATES_GUIDE.md
+
+═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <title>Experian Kiosk - Challenge Hub</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --experian-blue: #007dc3;
+            --experian-dark-blue: #002e5d;
+            --experian-grey: #f0f2f5;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans', sans-serif;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 125, 195, 0.1);
+        }
+        .welcome-animation {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-separator {
+            width: 1px;
+            height: 24px;
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="bg-[var(--experian-grey)]">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-4">
+                    <!-- Logos with Separator -->
+                    <div class="flex items-center gap-4">
+                        <img src="/assets/images/ust-logo.png" alt="UST" class="h-8" onerror="this.style.display='none'"/>
+                        <div class="logo-separator"></div>
+                        <img src="/assets/images/experian-logo.png" alt="Experian" class="h-8" onerror="this.style.display='none'"/>
+                    </div>
+                    <span class="ml-2 text-xl font-bold text-[var(--experian-dark-blue)]">Experian Kiosk</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Welcome, <span id="username">User</span></span>
+                    <button onclick="logout()" class="text-[var(--experian-blue)] hover:text-[var(--experian-dark-blue)] font-medium">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        <!-- Page Title -->
+        <div class="text-center mb-12 welcome-animation">
+            <h1 class="text-4xl font-bold text-[var(--experian-dark-blue)] mb-2">Challenge Hub</h1>
+            <p class="text-gray-600 text-lg">Securely access your business knowledge questions or browse our resources.</p>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Knowledge Challenge Card -->
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <div class="flex items-start mb-6">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100">
+                            <svg class="h-6 w-6 text-[var(--experian-blue)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h2 class="ml-4 text-2xl font-semibold text-gray-800">Knowledge Challenge</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-8">
+                    Test your knowledge by answering questions about Experian's business and products.
+                </p>
+
+                <!-- Product Selection -->
+                <div class="mb-6">
+                    <label for="productSelect" class="block text-sm font-medium text-gray-700 mb-2">
+                        Choose a product to start the quiz:
+                    </label>
+                    <select id="productSelect" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[var(--experian-blue)] focus:ring focus:ring-[var(--experian-blue)] focus:ring-opacity-30 bg-white">
+                        <option value="">-- Select a Product --</option>
+                        
+                        <!-- Consumer Products -->
+                        <optgroup label="👥 Consumer Products">
+                            <option value="Consumer_Credit" style="padding-left: 20px;">   ↳ Credit</option>
+                            <option value="Consumer_Protection" style="padding-left: 20px;">   ↳ Protection</option>
+                            <option value="Consumer_Money" style="padding-left: 20px;">   ↳ Money</option>
+                        </optgroup>
+                        
+                        <!-- Business Products -->
+                        <optgroup label="💼 Business Products">
+                            <option value="Target_Prospects" style="padding-left: 20px;">   ↳ Target Prospects</option>
+                            <option value="Acquire_Customers" style="padding-left: 20px;">   ↳ Acquire Customers</option>
+                            <option value="Advanced_Analytics" style="padding-left: 20px;">   ↳ Advanced Analytics &amp; Modelling</option>
+                            <option value="Collections" style="padding-left: 20px;">   ↳ Collections &amp; Debt Recovery</option>
+                            <option value="ACA_Reporting" style="padding-left: 20px;">   ↳ ACA Reporting</option>
+                            <option value="Account_Monitoring" style="padding-left: 20px;">   ↳ Account Monitoring Service</option>
+                        </optgroup>
+                        
+                        <!-- Small Business Products -->
+                        <optgroup label="🏢 Small Business Products">
+                            <option value="SB_Business_Credit" style="padding-left: 20px;">   ↳ Business Credit</option>
+                            <option value="SB_Consumer_Credit" style="padding-left: 20px;">   ↳ Consumer Credit</option>
+                            <option value="SB_Market_Business" style="padding-left: 20px;">   ↳ Market Your Business</option>
+                        </optgroup>
+
+                        <!-- Sample Products for Testing -->
+                        <optgroup label="🧪 Sample Products (for Testing)">
+                            <option value="PowerCurve">PowerCurve</option>
+                            <option value="Product_A">Product A - Sample 1</option>
+                            <option value="Product_B">Product B - Sample 2</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Selected Product Info -->
+                <div id="productInfo" class="mb-6 p-4 bg-blue-50 rounded-lg border-l-4 border-[var(--experian-blue)] hidden">
+                    <h3 class="text-sm font-semibold text-[var(--experian-dark-blue)]">Selected Product:</h3>
+                    <p id="selectedProductName" class="text-lg font-bold text-[var(--experian-blue)]">-</p>
+                    <p id="selectedProductDesc" class="text-sm text-gray-600 mt-1">-</p>
+                </div>
+
+                <!-- Start Quiz Button -->
+                <button id="startQuizBtn" 
+                        onclick="startQuiz()" 
+                        disabled
+                        class="w-full bg-[var(--experian-blue)] hover:bg-[var(--experian-dark-blue)] disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                    Start Challenge →
+                </button>
+            </div>
+
+            <!-- Business Knowledge Center Card -->
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                <div class="flex items-start mb-6">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100">
+                            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17.5S6.5 28.747 12 28.747s10-4.745 10-11.247S17.5 6.253 12 6.253z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h2 class="ml-4 text-2xl font-semibold text-gray-800">Business Knowledge Center</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-8">
+                    Access a library of business-related documents and information to enhance your understanding.
+                </p>
+
+                <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors" onclick="alert('Business Knowledge Center coming soon!')">
+                    Browse Documents →
+                </button>
+            </div>
+        </div>
+
+        <!-- Attempt History Section -->
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="mb-6 flex justify-between items-center">
+                <h3 class="text-2xl font-semibold text-gray-800">Attempt History</h3>
+                <div class="space-x-6">
+                    <span class="inline-block">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                            🟢 <span id="correctCount" class="ml-2">0 Correct</span>
+                        </span>
+                    </span>
+                    <span class="inline-block">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                            🔴 <span id="failedCount" class="ml-2">0 Failed</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <p class="text-gray-600 mb-6">A summary of your past attempts.</p>
+
+            <!-- Attempts Table -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Score</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="attemptsTableBody">
+                        <tr>
+                            <td colspan="4" class="px-6 py-4 text-center text-gray-500">No attempts yet. Start a challenge to see your history!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Product descriptions
+        const productDescriptions = {
+            'Consumer_Credit': 'Credit products and scoring for consumers',
+            'Consumer_Protection': 'Identity protection and fraud prevention',
+            'Consumer_Money': 'Financial management and money services',
+            'Target_Prospects': 'Solutions to identify and target prospects',
+            'Acquire_Customers': 'Customer acquisition strategies',
+            'Advanced_Analytics': 'Advanced analytics and modeling solutions',
+            'Collections': 'Collections and debt recovery services',
+            'ACA_Reporting': 'ACA reporting and compliance',
+            'Account_Monitoring': 'Real-time account monitoring service',
+            'SB_Business_Credit': 'Business credit solutions for SMB',
+            'SB_Consumer_Credit': 'Consumer credit for small businesses',
+            'SB_Market_Business': 'Business marketing solutions',
+            'PowerCurve': 'PowerCurve Customer Management and Originations platform',
+            'Product_A': 'Sample Product A for testing',
+            'Product_B': 'Sample Product B for testing'
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!sessionStorage.getItem('isLoggedIn')) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Set username
+            const username = sessionStorage.getItem('username') || 'User';
+            document.getElementById('username').textContent = username;
+
+            // Load attempt history from session storage
+            loadAttemptHistory();
+
+            // Setup product dropdown listener
+            document.getElementById('productSelect').addEventListener('change', function(e) {
+                const selected = e.target.value;
+                
+                if (selected) {
+                    // Show product info
+                    document.getElementById('productInfo').classList.remove('hidden');
+                    document.getElementById('selectedProductName').textContent = selected;
+                    document.getElementById('selectedProductDesc').textContent = productDescriptions[selected] || 'Product selected';
+                    
+                    // Enable start button
+                    document.getElementById('startQuizBtn').disabled = false;
+                    document.getElementById('startQuizBtn').textContent = 'Start Challenge →';
+                } else {
+                    // Hide product info
+                    document.getElementById('productInfo').classList.add('hidden');
+                    
+                    // Disable start button
+                    document.getElementById('startQuizBtn').disabled = true;
+                    document.getElementById('startQuizBtn').textContent = 'Select a Product to Begin →';
+                }
+            });
+        });
+
+        function loadAttemptHistory() {
+            try {
+                const attemptsJSON = sessionStorage.getItem('quizAttempts');
+                const attempts = attemptsJSON ? JSON.parse(attemptsJSON) : [];
+
+                if (attempts.length === 0) {
+                    return; // Keep the "No attempts yet" message
+                }
+
+                // Calculate statistics
+                let correctCount = 0;
+                let failedCount = 0;
+
+                // Build table rows
+                let tableHTML = '';
+                attempts.forEach((attempt, index) => {
+                    const statusClass = attempt.passed ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold';
+                    const statusText = attempt.passed ? '✓ Passed' : '✗ Failed';
+                    
+                    if (attempt.passed) {
+                        correctCount++;
+                    } else {
+                        failedCount++;
+                    }
+
+                    tableHTML += `
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${attempt.product}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${attempt.date}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${attempt.score}%</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ${statusClass}">${statusText}</td>
+                        </tr>
+                    `;
+                });
+
+                // Update table
+                document.getElementById('attemptsTableBody').innerHTML = tableHTML;
+
+                // Update counters
+                document.getElementById('correctCount').textContent = `${correctCount} Correct`;
+                document.getElementById('failedCount').textContent = `${failedCount} Failed`;
+
+            } catch (error) {
+                console.error('[DASHBOARD] Error loading attempt history:', error);
+            }
+        }
+
+        function startQuiz() {
+            const selectedProduct = document.getElementById('productSelect').value;
+            
+            if (!selectedProduct) {
+                alert('Please select a product first');
+                return;
+            }
+
+            // Store selected product in session
+            sessionStorage.setItem('selectedProduct', selectedProduct);
+
+            // Redirect to quiz page
+            window.location.href = 'quiz.html';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.clear();
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
